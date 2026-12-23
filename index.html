@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAZA XY WORKER | The World of Work</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--text:#172033;--blue:#155eef;--muted:#667085}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:#071b35;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:22px;font-weight:bold;color:#53d6ff}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+nav button{background:#16375d}
+.hero{padding:48px 6%;background:linear-gradient(120deg,#071b35,#155eef);color:white;text-align:center}
+.hero h1{font-size:34px;margin:5px}
+.hero p{font-size:17px}
+.container{max-width:1100px;margin:auto;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:var(--card);padding:19px;border-radius:14px;box-shadow:0 3px 14px #10204012;margin-bottom:15px}
+.card h3{margin-top:0}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd4df;border-radius:8px;font-size:15px;background:white;color:#172033}
+label{font-weight:bold;font-size:14px}
+.section-title{margin:28px 0 14px}
+.muted{color:var(--muted)}
+.job{border-left:4px solid #155eef}
+.tag{display:inline-block;background:#e8f0ff;color:#155eef;padding:5px 9px;border-radius:20px;font-size:12px;margin:3px}
+footer{text-align:center;padding:28px;background:#071b35;color:white;margin-top:30px}
+.hidden{display:none}
+.dark{--bg:#101827;--card:#1d2939;--text:#f2f4f7;--muted:#b4bdca}
+.dark input,.dark select,.dark textarea{background:#263448;color:white;border-color:#526176}
+.dark .tag{background:#263d65;color:#a9c8ff}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">🌍 RAZA XY WORKER</div>
+ <nav>
+  <button onclick="show('home')">Home</button>
+  <button onclick="show('find')">Find Work</button>
+  <button onclick="show('post')">Post Job</button>
+  <button onclick="show('login')">Login</button>
+  <button onclick="toggleDark()">🌙</button>
+  <button onclick="toggleLang()">हिंदी / EN</button>
+ </nav>
+</header>
+
+<section class="hero" id="hero">
+ <h1>THE WORLD OF WORK</h1>
+ <p>Connecting Workers & Employers Worldwide</p>
+ <p>काम देने वालों और काम ढूँढने वालों को पूरी दुनिया में जोड़ना।</p>
+ <button onclick="show('find')">Find a Job</button>
+ <button onclick="show('post')">Give Work</button>
+</section>
+
+<main class="container">
+
+<section id="home">
+ <div class="grid">
+  <div class="card"><h3>👷 Worker</h3><p>Find jobs and build your worker profile.</p><button onclick="show('login')">Worker Login</button></div>
+  <div class="card"><h3>🏢 Employer</h3><p>Post work and find suitable workers.</p><button onclick="show('post')">Post a Job</button></div>
+  <div class="card"><h3>🌎 Worldwide</h3><p>Explore work opportunities across countries.</p></div>
+ </div>
+
+ <h2 class="section-title">Popular Work Categories</h2>
+ <div class="grid" id="categories"></div>
+
+ <h2 class="section-title">Latest Jobs</h2>
+ <div id="homeJobs"></div>
+</section>
+
+<section id="find" class="hidden">
+ <h2>🔎 Find Work</h2>
+ <div class="card">
+  <label>Search job or skill</label>
+  <input id="search" placeholder="Driver, Electrician, Cook...">
+  <label>Country</label>
+  <input id="countrySearch" placeholder="Enter country">
+  <label>Category</label>
+  <select id="categorySearch"><option value="">All Categories</option></select>
+  <button onclick="searchJobs()">Search Jobs</button>
+ </div>
+ <div id="jobResults"></div>
+</section>
+
+<section id="post" class="hidden">
+ <h2>➕ Post a Job / काम दें</h2>
+ <div class="card">
+  <label>Job Title</label><input id="jobTitle" placeholder="e.g. Electrician required">
+  <label>Company / Employer Name</label><input id="employer" placeholder="Your name or company">
+  <label>Work Category</label><select id="jobCategory"></select>
+  <label>Country</label><input id="jobCountry" placeholder="Country">
+  <label>City</label><input id="jobCity" placeholder="City">
+  <label>Salary / Payment</label><input id="salary" placeholder="e.g. 500 per day">
+  <label>Work Type</label>
+  <select id="workType"><option>Full Time</option><option>Part Time</option><option>Daily Work</option><option>Remote / Online</option><option>Contract</option></select>
+  <label>Job Description</label><textarea id="description" rows="4" placeholder="Explain the work, skills and requirements"></textarea>
+  <button onclick="postJob()">Publish Job</button>
+  <p class="muted">Demo version: job अभी इसी ब्राउज़र में सेव होगी।</p>
+ </div>
+</section>
+
+<section id="login" class="hidden">
+ <h2>🔐 Account Login / Register</h2>
+ <div class="card">
+  <label>Your Name</label><input id="userName" placeholder="Full name">
+  <label>Email</label><input id="userEmail" type="email" placeholder="Email address">
+  <label>Choose Account</label>
+  <select id="userRole"><option>Worker</option><option>Employer</option></select>
+  <label>Country</label><input id="userCountry" placeholder="Your country">
+  <label>Your Skills / Business</label><input id="userSkills" placeholder="Electrician, Driver, Employer...">
+  <button onclick="registerUser()">Continue</button>
+ </div>
+ <div class="card">
+  <h3>My Dashboard</h3>
+  <div id="dashboard">Please register to view your demo dashboard.</div>
+ </div>
+</section>
+
+<section id="profile" class="hidden">
+ <h2>👤 Worker Profile</h2>
+ <div class="card" id="profileData">Register to create your profile.</div>
+</section>
+
+<section id="saved" class="hidden">
+ <h2>⭐ Saved Jobs</h2><div id="savedJobs"></div>
+</section>
+
+<section id="complaint" class="hidden">
+ <h2>🛡️ Worker Complaint / Report</h2>
+ <div class="card">
+  <label>Complaint Type</label>
+  <select id="complaintType"><option>Employer did not pay</option><option>Fake Job</option><option>Wrong Information</option><option>Other Problem</option></select>
+  <label>Job / Employer Details</label><input id="complaintDetails" placeholder="Enter details">
+  <label>Explain your complaint</label><textarea id="complaintText"></textarea>
+  <button onclick="sendComplaint()">Submit Complaint</button>
+  <p class="muted">Demo complaint केवल इसी ब्राउज़र में सेव होगी।</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <h3>RAZA XY WORKER 🌍</h3>
+ <p>THE WORLD OF WORK</p>
+ <p>Founded by RAZA KHAN | Founder & Owner</p>
+ <p>Connecting Workers & Employers Worldwide</p>
+ <p>© 2027 RAZA XY WORKER</p>
+</footer>
+
+<script>
+const categories=[
+"Construction / Mason","Driver","Electrician","Plumber","Mechanic",
+"Painter","Carpenter","Restaurant / Hotel","Farmer / Agriculture",
+"Factory Worker","Mobile Repair","Delivery","Shop Worker",
+"Tent Work","IT / Computer","Online / Remote","Cleaning","Other"
+];
+let jobs=JSON.parse(localStorage.getItem("rxy_jobs")||"[]");
+let saved=JSON.parse(localStorage.getItem("rxy_saved")||"[]");
+let user=JSON.parse(localStorage.getItem("rxy_user")||"null");
+let complaints=JSON.parse(localStorage.getItem("rxy_complaints")||"[]");
+
+function show(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.getElementById("hero").style.display=id==="home"?"block":"none";
+ if(id==="home")renderHome();
+ if(id==="find")searchJobs();
+ if(id==="saved")renderSaved();
+ if(id==="login")renderDashboard();
+ if(id==="profile")renderProfile();
+}
+function toggleDark(){document.body.classList.toggle("dark")}
+function toggleLang(){alert("Hindi / English language options are being prepared.")}
+function fillCategories(){
+ document.getElementById("categories").innerHTML=categories.map(c=>`<div class="card">🧰 ${c}</div>`).join("");
+ ["categorySearch","jobCategory"].forEach(id=>{
+  document.getElementById(id).innerHTML=(id==="categorySearch"?'<option value="">All Categories</option>':"")+categories.map(c=>`<option>${c}</option>`).join("");
+ });
+}
+function saveJobs(){localStorage.setItem("rxy_jobs",JSON.stringify(jobs))}
+function renderHome(){
+ document.getElementById("homeJobs").innerHTML=jobs.slice(-5).reverse().map(jobCard).join("")||"<p>No jobs posted yet. Be the first to post a job!</p>";
+}
+function jobCard(j){
+ return `<div class="card job"><h3>${safe(j.title)}</h3><p>🏢 ${safe(j.employer)} | 📍 ${safe(j.city)}, ${safe(j.country)}</p><span class="tag">${safe(j.category)}</span><span class="tag">${safe(j.type)}</span><p>💰 ${safe(j.salary)}</p><p>${safe(j.description)}</p><button onclick="applyJob('${j.id}')">Apply</button> <button onclick="saveJob('${j.id}')">☆ Save</button> <button onclick="reportJob('${j.id}')">Report</button></div>`;
+}
+function safe(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function postJob(){
+ let title=jobTitle.value.trim();
+ if(!title||!jobCountry.value.trim()||!jobCity.value.trim()){alert("Please enter job title, country and city.");return}
+ jobs.push({id:Date.now().toString(),title,employer:employer.value||"Employer",category:jobCategory.value,country:jobCountry.value,city:jobCity.value,salary:salary.value,type:workType.value,description:description.value});
+ saveJobs();alert("Demo job published!");show("find");
+}
+function searchJobs(){
+ let q=(document.getElementById("search")?.value||"").toLowerCase();
+ let c=(document.getElementById("countrySearch")?.value||"").toLowerCase();
+ let cat=document.getElementById("categorySearch")?.value||"";
+ let found=jobs.filter(j=>(j.title+" "+j.description+" "+j.category).toLowerCase().includes(q)&&j.country.toLowerCase().includes(c)&&(!cat||j.category===cat));
+ document.getElementById("jobResults").innerHTML=found.map(jobCard).join("")||"<p>No matching jobs found.</p>";
+}
+function saveJob(id){
+ if(!saved.includes(id))saved.push(id);
+ localStorage.setItem("rxy_saved",JSON.stringify(saved));alert("Job saved!");
+}
+function renderSaved(){
+ document.getElementById("savedJobs").innerHTML=jobs.filter(j=>saved.includes(j.id)).map(jobCard).join("")||"No saved jobs yet.";
+}
+function applyJob(id){alert("Application demo: Job ID "+id+". Online applications will be connected in the next stage.")}
+function reportJob(id){show("complaint");complaintDetails.value="Job ID: "+id}
+function registerUser(){
+ if(!userName.value.trim()||!userEmail.value.trim()){alert("Enter your name and email.");return}
+ user={name:userName.value,email:userEmail.value,role:userRole.value,country:userCountry.value,skills:userSkills.value};
+ localStorage.setItem("rxy_user",JSON.stringify(user));renderDashboard();renderProfile();alert("Demo profile created!");
+}
+function renderDashboard(){
+ document.getElementById("dashboard").innerHTML=user?`Welcome, <b>${safe(user.name)}</b><p>Account: ${safe(user.role)}</p><p>Country: ${safe(user.country)}</p><p>Skills: ${safe(user.skills)}</p><button onclick="show('profile')">My Profile</button> <button onclick="show('saved')">Saved Jobs</button> <button onclick="show('complaint')">Complaints</button>`:"Please register to view your demo dashboard.";
+}
+function renderProfile(){
+ document.getElementById("profileData").innerHTML=user?`<h3>${safe(user.name)}</h3><p>${safe(user.role)}</p><p>${safe(user.email)}</p><p>${safe(user.country)}</p><p>${safe(user.skills)}</p>`:"Register to create your profile.";
+}
+function sendComplaint(){
+ if(!complaintText.value.trim()){alert("Please explain your complaint.");return}
+ complaints.push({type:complaintType.value,details:complaintDetails.value,text:complaintText.value});
+ localStorage.setItem("rxy_complaints",JSON.stringify(complaints));
+ alert("Demo complaint saved on this device.");
+ complaintText.value="";
+}
+fillCategories();renderHome();renderDashboard();
+</script>
+</body>
+</html>
