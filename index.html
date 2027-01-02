@@ -348,7 +348,7 @@ function renderDashboard(){
  <p>Skills: ${safe(user.skills)}</p>
  <button onclick="show('profile')">My Profile</button>
  <button onclick="show('saved')">Saved Jobs</button>
- <button onclick="show('complaint')">Complaints</button>`:
+ <button onclick="s sehow('complaint')">Complaints</button>`:
  "Please register to view your demo dashboard.";
 }
 
@@ -382,5 +382,13 @@ fillCategories();
 renderHome();
 renderDashboard();
 </script>
-</body>
+</body>4 <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("RAZA XY WORKER App Ready"))
+      .catch(error => console.log(error));
+  });
+}
+</script>
 </html>
